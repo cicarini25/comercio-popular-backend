@@ -20,12 +20,14 @@ import { authRateLimit } from './middleware/auth-rate-limit.js';
 const app = express();
 
 app.set('trust proxy', 1);
-const allowedOrigins = new Set(
-  (process.env.FRONTEND_ORIGINS || process.env.FRONTEND_URL || 'https://comerciopopular.shop,http://localhost:5173')
+const allowedOrigins = new Set([
+  // O site oficial deve continuar acessível mesmo com uma lista de ambientes antiga.
+  'https://comerciopopular.shop',
+  ...(process.env.FRONTEND_ORIGINS || process.env.FRONTEND_URL || 'https://comerciopopular.shop,http://localhost:5173')
     .split(',')
     .map((origin) => origin.trim().replace(/\/$/, ''))
     .filter(Boolean),
-);
+]);
 
 app.use(cors({
   credentials: true,
